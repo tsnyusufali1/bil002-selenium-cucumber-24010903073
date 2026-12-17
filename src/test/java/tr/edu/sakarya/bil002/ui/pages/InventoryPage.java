@@ -3,7 +3,9 @@ package tr.edu.sakarya.bil002.ui.pages;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -45,7 +47,9 @@ public class InventoryPage {
     }
 
     public void logout() {
-        wait.until(ExpectedConditions.elementToBeClickable(menuButton)).click();
-        wait.until(ExpectedConditions.elementToBeClickable(logoutLink)).click();
+        WebElement menu = wait.until(ExpectedConditions.elementToBeClickable(menuButton));
+        menu.click();
+        WebElement logout = wait.until(ExpectedConditions.presenceOfElementLocated(logoutLink));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", logout);
     }
 }
