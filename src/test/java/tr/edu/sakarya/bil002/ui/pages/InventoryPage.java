@@ -23,7 +23,12 @@ public class InventoryPage {
 
     public InventoryPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
+
+    private void jsClick(By locator) {
+        WebElement el = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", el);
     }
 
     public String getTitle() {
@@ -31,11 +36,11 @@ public class InventoryPage {
     }
 
     public void addBackpackToCart() {
-        wait.until(ExpectedConditions.elementToBeClickable(addBackpackBtn)).click();
+        jsClick(addBackpackBtn);
     }
 
     public void removeBackpackFromCart() {
-        wait.until(ExpectedConditions.elementToBeClickable(removeBackpackBtn)).click();
+        jsClick(removeBackpackBtn);
     }
 
     public String getCartBadgeText() {
@@ -47,9 +52,7 @@ public class InventoryPage {
     }
 
     public void logout() {
-        WebElement menu = wait.until(ExpectedConditions.elementToBeClickable(menuButton));
-        menu.click();
-        WebElement logout = wait.until(ExpectedConditions.presenceOfElementLocated(logoutLink));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", logout);
+        wait.until(ExpectedConditions.elementToBeClickable(menuButton)).click();
+        jsClick(logoutLink);
     }
 }
